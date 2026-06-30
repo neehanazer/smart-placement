@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Students | PlacementAdmin</title>
+  <script>
+    (function() {
+      let state = { authenticated: false };
+      try {
+        const saved = localStorage.getItem("smart_placement_state");
+        if (saved) state = JSON.parse(saved);
+      } catch (e) {}
+      if (!state.authenticated || state.userRole !== "recruiter") {
+        window.location.href = "login.html";
+      }
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <style>
+    body { font-family: Inter, sans-serif; background: #f8f9fb; color: #191c1e; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .nav-active { background: #50dcff; color: #005f71; border-radius: .5rem; font-weight: 700; }
+    .panel { background: rgba(255,255,255,.82); border: 1px solid #e1e2e4; box-shadow: 0 4px 14px rgba(0,0,0,.05); }
+  </style>
+</head>
+<body>
+  <header class="fixed top-0 left-0 right-0 z-50 h-16 px-6 flex items-center justify-between bg-white/85 backdrop-blur border-b border-slate-200">
+    <div class="flex items-center gap-8">
+      <span class="text-2xl font-extrabold text-blue-900">PlacementAdmin</span>
+      <nav class="hidden md:flex gap-5 text-sm font-semibold">
+        <a class="text-slate-600 hover:text-blue-900" href="admin_dashboard.html">Overview</a>
+        <a class="text-slate-600 hover:text-blue-900" href="admin_reports.html">AI Reports</a>
+        <a class="text-slate-600 hover:text-blue-900" href="admin_companies.html">Recruiters</a>
+      </nav>
+    </div>
+    <div class="hidden sm:flex items-center gap-3">
+      <div class="relative">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+        <input class="w-64 rounded-full border-0 bg-slate-100 py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-blue-700" placeholder="Search students..." type="text"/>
+      </div>
+      <button class="material-symbols-outlined rounded-full p-2 text-slate-600 hover:bg-slate-100">notifications</button>
+      <button class="material-symbols-outlined rounded-full p-2 text-slate-600 hover:bg-slate-100">settings</button>
+    </div>
+  </header>
+
+  <aside class="fixed left-0 top-16 bottom-0 hidden w-64 flex-col border-r border-slate-200 bg-slate-100/80 p-4 md:flex">
+    <div class="mb-6 flex items-center gap-3 rounded-lg bg-white p-3">
+      <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-900 text-white">
+        <span class="material-symbols-outlined">admin_panel_settings</span>
+      </div>
+      <div>
+        <div class="text-xs font-bold uppercase text-blue-900">Admin Central</div>
+        <div class="text-[10px] uppercase tracking-wider text-slate-500">Placement Portal v2.0</div>
+      </div>
+    </div>
+    <nav class="flex-1 space-y-1 text-sm font-semibold">
+      <a class="flex items-center gap-3 rounded-lg px-4 py-3 text-slate-600 hover:bg-white" href="admin_dashboard.html"><span class="material-symbols-outlined">dashboard</span>Dashboard</a>
+      <a class="nav-active flex items-center gap-3 px-4 py-3" href="admin_students.html"><span class="material-symbols-outlined">group</span>Students</a>
+      <a class="flex items-center gap-3 rounded-lg px-4 py-3 text-slate-600 hover:bg-white" href="admin_companies.html"><span class="material-symbols-outlined">business</span>Companies</a>
+      <a class="flex items-center gap-3 rounded-lg px-4 py-3 text-slate-600 hover:bg-white" href="admin_drives.html"><span class="material-symbols-outlined">campaign</span>Drives</a>
+      <a class="flex items-center gap-3 rounded-lg px-4 py-3 text-slate-600 hover:bg-white" href="admin_interviews.html"><span class="material-symbols-outlined">event_available</span>Interviews</a>
+      <a class="flex items-center gap-3 rounded-lg px-4 py-3 text-slate-600 hover:bg-white" href="admin_analytics.html"><span class="material-symbols-outlined">leaderboard</span>Analytics</a>
+      <a class="flex items-center gap-3 rounded-lg px-4 py-3 text-slate-600 hover:bg-white" href="admin_reports.html"><span class="material-symbols-outlined">psychology</span>AI Reports</a>
+    </nav>
+    <a class="flex items-center gap-3 rounded-lg px-4 py-3 text-red-700 hover:bg-red-50" href="#" id="admin-logout-btn"><span class="material-symbols-outlined">logout</span>Logout</a>
+  </aside>
+
+  <main class="min-h-screen pt-16 md:ml-64">
+    <div class="mx-auto max-w-7xl p-6">
+      <div class="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <h1 class="text-3xl font-extrabold text-slate-950">Students</h1>
+          <p class="mt-1 text-slate-600">Track eligible candidates, applications, and placement readiness.</p>
+        </div>
+        <button class="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-900 px-4 py-3 text-sm font-bold text-white hover:bg-blue-800">
+          <span class="material-symbols-outlined text-lg">download</span>
+          Export Student List
+        </button>
+      </div>
+
+      <section class="mb-6 grid grid-cols-1 gap-4 md:grid-cols-4">
+        <div class="panel rounded-lg p-5"><div class="text-3xl font-extrabold text-blue-900">1,248</div><div class="text-xs font-bold uppercase tracking-wider text-slate-500">Registered</div></div>
+        <div class="panel rounded-lg p-5"><div class="text-3xl font-extrabold text-emerald-700">842</div><div class="text-xs font-bold uppercase tracking-wider text-slate-500">Placed</div></div>
+        <div class="panel rounded-lg p-5"><div class="text-3xl font-extrabold text-sky-700">316</div><div class="text-xs font-bold uppercase tracking-wider text-slate-500">Shortlisted</div></div>
+        <div class="panel rounded-lg p-5"><div class="text-3xl font-extrabold text-amber-700">28</div><div class="text-xs font-bold uppercase tracking-wider text-slate-500">Pending Review</div></div>
+      </section>
+
+      <section class="panel overflow-hidden rounded-lg">
+        <div class="border-b border-slate-200 p-5">
+          <h2 class="text-lg font-bold">Candidate Pipeline</h2>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[780px] text-left text-sm">
+            <thead class="bg-slate-100 text-xs uppercase tracking-wider text-slate-500">
+              <tr><th class="px-5 py-3">Student</th><th class="px-5 py-3">Branch</th><th class="px-5 py-3">CGPA</th><th class="px-5 py-3">Status</th><th class="px-5 py-3">Matched Drive</th><th class="px-5 py-3">Action</th></tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr><td class="px-5 py-4 font-bold">Alex Johnson</td><td class="px-5 py-4">CSE</td><td class="px-5 py-4">9.1</td><td class="px-5 py-4"><span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-700">Placed</span></td><td class="px-5 py-4">Google SDE-1</td><td class="px-5 py-4 text-blue-900 font-bold">View</td></tr>
+              <tr><td class="px-5 py-4 font-bold">Maya Singh</td><td class="px-5 py-4">IT</td><td class="px-5 py-4">8.7</td><td class="px-5 py-4"><span class="rounded-full bg-sky-100 px-3 py-1 text-xs font-bold text-sky-700">Shortlisted</span></td><td class="px-5 py-4">Microsoft IDC</td><td class="px-5 py-4 text-blue-900 font-bold">Review</td></tr>
+              <tr><td class="px-5 py-4 font-bold">Rahul Menon</td><td class="px-5 py-4">ECE</td><td class="px-5 py-4">8.2</td><td class="px-5 py-4"><span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-700">Pending</span></td><td class="px-5 py-4">Amazon Cloud</td><td class="px-5 py-4 text-blue-900 font-bold">Approve</td></tr>
+              <tr><td class="px-5 py-4 font-bold">Nisha Varma</td><td class="px-5 py-4">CSE</td><td class="px-5 py-4">9.4</td><td class="px-5 py-4"><span class="rounded-full bg-slate-200 px-3 py-1 text-xs font-bold text-slate-700">Eligible</span></td><td class="px-5 py-4">J.P. Morgan Analyst</td><td class="px-5 py-4 text-blue-900 font-bold">Invite</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById("admin-logout-btn")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (confirm("Logout from admin portal?")) {
+        localStorage.setItem("smart_placement_state", JSON.stringify({ authenticated: false }));
+        window.location.href = "login.html";
+      }
+    });
+  </script>
+</body>
+</html>

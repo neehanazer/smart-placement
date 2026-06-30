@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html class="light font-body-md" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>SmartPlacement | Authentication Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#003d9b",
+            "primary-container": "#0052cc",
+            "secondary": "#00687b",
+            "secondary-container": "#50dcff",
+            "background": "#f8f9fb",
+            "surface": "#f8f9fb",
+            "surface-bright": "#f8f9fb",
+            "on-surface": "#191c1e",
+            "on-surface-variant": "#434654",
+            "outline-variant": "#c3c6d6",
+            "outline": "#737685",
+            "error": "#ba1a1a"
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .gradient-mesh {
+      background-color: #0f172a;
+      background-image: 
+        radial-gradient(at 0% 0%, rgba(30, 58, 138, 0.5) 0, transparent 50%), 
+        radial-gradient(at 50% 0%, rgba(12, 74, 110, 0.4) 0, transparent 50%), 
+        radial-gradient(at 100% 0%, rgba(6, 78, 59, 0.3) 0, transparent 50%);
+    }
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen overflow-x-hidden flex items-center justify-center relative">
+  <!-- Background Mesh Overlay -->
+  <div class="absolute inset-0 gradient-mesh opacity-80 pointer-events-none z-0"></div>
+
+  <!-- Main Container -->
+  <main class="relative z-10 w-full max-w-6xl px-4 py-8 flex flex-col items-center justify-center min-h-screen">
+    
+    <!-- Gateway Selection Screen -->
+    <div id="gateway-screen" class="w-full max-w-4xl space-y-12 text-center animate-[fadeInSlideUp_0.4s_ease_out]">
+      <div class="space-y-4">
+        <div class="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center mx-auto shadow-xl shadow-primary/20">
+          <span class="material-symbols-outlined text-white text-3xl">school</span>
+        </div>
+        <h1 class="font-extrabold text-3xl lg:text-5xl tracking-tight text-white">Academic Nexus Placement Portal</h1>
+        <p class="text-sm text-slate-400 max-w-lg mx-auto">
+          Choose your gateway to enter the university's placement ecosystem. Connect with corporate partners, optimize assets, or manage recruitment campaigns.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-4">
+        <!-- Student Gateway Card -->
+        <div onclick="selectPortal('student')" class="glass-panel p-8 rounded-2xl hover:bg-white/10 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer text-left flex flex-col justify-between group h-80">
+          <div class="space-y-4">
+            <div class="w-12 h-12 bg-primary/20 text-sky-400 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+              <span class="material-symbols-outlined text-2xl">person</span>
+            </div>
+            <div>
+              <h3 class="font-bold text-lg text-white group-hover:text-sky-400 transition-colors">Student Career Gate</h3>
+              <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                Access your bento dashboard, upload resumes for real-time AI parsing feedback, solve coding problems in the DSA arena, and practice mock webcam interviews.
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 font-bold text-xs text-sky-400 mt-6">
+            Enter Student Hub
+            <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+          </div>
+        </div>
+
+        <!-- Recruiter Gateway Card -->
+        <div onclick="selectPortal('recruiter')" class="glass-panel p-8 rounded-2xl hover:bg-white/10 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer text-left flex flex-col justify-between group h-80">
+          <div class="space-y-4">
+            <div class="w-12 h-12 bg-secondary-container/20 text-secondary-container rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+              <span class="material-symbols-outlined text-2xl">business_center</span>
+            </div>
+            <div>
+              <h3 class="font-bold text-lg text-white group-hover:text-secondary-container transition-colors">HR & Recruiter Gate</h3>
+              <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                Oversee placement campaigns, transition candidate application timeline rounds, inspect student academic files, and publish new corporate job openings.
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 font-bold text-xs text-secondary-container mt-6">
+            Enter Recruiter Portal
+            <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center text-xs text-slate-500">
+        Powered by SmartPlacement &copy; 2026. All rights reserved.
+      </div>
+    </div>
+
+    <!-- Login Form Screen (Hidden by default) -->
+    <div id="login-screen" class="w-full max-w-md space-y-8 hidden animate-[fadeInSlideUp_0.3s_ease_out]">
+      <button onclick="showGateway()" class="flex items-center gap-1 text-xs text-slate-400 hover:text-sky-400 font-bold transition-colors">
+        <span class="material-symbols-outlined text-sm">arrow_back</span>
+        Back to Gateway Options
+      </button>
+
+      <div class="glass-panel p-8 rounded-2xl space-y-6">
+        <div>
+          <div class="flex items-center gap-3 mb-2">
+            <div id="login-icon-container" class="w-10 h-10 rounded-xl flex items-center justify-center">
+              <span id="login-icon" class="material-symbols-outlined text-lg">person</span>
+            </div>
+            <h2 id="login-title" class="font-extrabold text-2xl text-white">Student Login</h2>
+          </div>
+          <p class="text-xs text-slate-400">Enter your credentials to access the placements dashboard.</p>
+        </div>
+
+        <form class="space-y-4" id="loginForm">
+          <div class="space-y-1">
+            <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider" for="email">INSTITUTIONAL EMAIL</label>
+            <div class="relative group">
+              <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-sky-400 transition-colors">mail</span>
+              <input class="w-full pl-12 pr-4 py-3 bg-slate-900 border border-slate-800 rounded-xl focus:ring-2 focus:ring-sky-500/25 focus:border-sky-500 outline-none transition-all text-xs text-slate-200" id="email" placeholder="name@college.edu" required type="email"/>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex justify-between items-center">
+              <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider" for="password">PASSWORD</label>
+              <a class="text-[10px] font-bold text-sky-400 hover:underline" href="#">Forgot Password?</a>
+            </div>
+            <div class="relative group">
+              <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-sky-400 transition-colors">lock</span>
+              <input class="w-full pl-12 pr-12 py-3 bg-slate-900 border border-slate-800 rounded-xl focus:ring-2 focus:ring-sky-500/25 focus:border-sky-500 outline-none transition-all text-xs text-slate-200" id="password" placeholder="••••••••" required type="password" value="password123"/>
+              <button class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300" type="button" id="toggle-pass-btn">
+                <span class="material-symbols-outlined" id="toggle-pass-icon">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <button id="login-submit-btn" class="w-full bg-primary hover:bg-primary-container text-white font-bold py-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-1 text-xs" type="submit">
+            Sign In to Dashboard
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </button>
+        </form>
+
+        <div class="pt-4 border-t border-slate-800 flex flex-col items-center gap-2">
+          <button id="switch-portal-btn" onclick="togglePortalRole()" class="text-xs text-slate-400 hover:text-sky-400 transition-colors font-bold">
+            Not a student? Switch to HR Console
+          </button>
+        </div>
+      </div>
+      
+      <div class="text-center text-[10px] text-slate-655">
+        &copy; 2026 Academic Nexus Portal. <br/> Powered by SmartPlacement Analytics.
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let activePortal = "student";
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // Check auth state
+      let state = { authenticated: false };
+      try {
+        const saved = localStorage.getItem("smart_placement_state");
+        if (saved) {
+          state = JSON.parse(saved);
+        }
+      } catch (e) {}
+
+      if (state.authenticated) {
+        if (state.userRole === "student") {
+          window.location.href = "index.html";
+        } else if (state.userRole === "recruiter") {
+          window.location.href = "admin_dashboard.html";
+        }
+      }
+
+      // Password toggle
+      const togglePassBtn = document.getElementById("toggle-pass-btn");
+      const togglePassIcon = document.getElementById("toggle-pass-icon");
+      const passField = document.getElementById("password");
+      if (togglePassBtn && togglePassIcon && passField) {
+        togglePassBtn.addEventListener("click", () => {
+          const isPass = passField.type === "password";
+          passField.type = isPass ? "text" : "password";
+          togglePassIcon.textContent = isPass ? "visibility_off" : "visibility";
+        });
+      }
+
+      // Form submission
+      const form = document.getElementById("loginForm");
+      const submitBtn = document.getElementById("login-submit-btn");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          submitBtn.disabled = true;
+          submitBtn.innerHTML = `<span class="material-symbols-outlined animate-spin text-[16px] mr-1">progress_activity</span> Authenticating...`;
+
+          setTimeout(() => {
+            let appState = {
+              authenticated: true,
+              userRole: activePortal,
+              currentTab: "dashboard",
+              theme: "light",
+              customJobs: [],
+              uploadedResumes: [
+                { id: "res-1", name: "Software_Engineer_Resume_2024.pdf", size: "2.4 MB", date: "Oct 12, 2023", status: "analyzed", parsedSkills: ["React", "Node.js", "Python", "SQL", "Tailwind CSS"] },
+                { id: "res-2", name: "Data_Scientist_Draft_V2.docx", size: "1.1 MB", date: "Sep 28, 2023", status: "pending", parsedSkills: ["Python", "TensorFlow", "Pandas", "Agile"] }
+              ],
+              notifications: [
+                { id: 1, text: "Welcome to SmartPlacement, Alex! Explore active jobs in Jobs & Openings.", read: false, time: "Just now" },
+                { id: 2, text: "Amazon Coding Round is pending. Complete your DSA prep to face it.", read: false, time: "3 hours ago" }
+              ],
+              applications: [
+                {
+                  id: "app-default-1",
+                  jobId: 3,
+                  appliedAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+                  status: "Coding Round",
+                  timeline: [
+                    { label: "Application Submitted", date: "3 days ago", status: "completed", note: "Resume successfully screened" },
+                    { label: "Resume Screening", date: "2 days ago", status: "completed", note: "Eligibility check passed" },
+                    { label: "Coding Round", date: "Pending", status: "active", note: "Take mock coding test now" },
+                    { label: "Technical Interview", date: "TBD", status: "upcoming", note: "Awaiting coding results" },
+                    { label: "HR Round & Offer", date: "TBD", status: "upcoming", note: "" }
+                  ],
+                  coverLetter: "Interested in Cloud Architecture and AWS automation systems."
+                }
+              ],
+              mockInterviews: [],
+              codeSubmissions: {}
+            };
+
+            if (activePortal === "student") {
+              appState.user = {
+                name: "Alex Rivera",
+                email: "alex.rivera@university.edu",
+                branch: "CSE",
+                batch: "2024",
+                cgpa: 8.8,
+                skills: ["React", "Node.js", "Python", "SQL", "Tailwind CSS"],
+                avatar: "https://lh3.googleusercontent.com/aida-public/AB6AXuDR1zNjzfajJgfbhyiV-NV496DXFWAI8zDkbc0_lNYtVMz1oESIYU8FK7fsJxvtgh-71T-wl6dhgneEqewb3x476UM3Wbk2vkCkWL_Tvua7ynYF3ElnNfUlIO8j40pn0Xa2WYkbs7ll2WanNwWer1pcwtgGsQRWtDdeZtPGfwldJToiggFY13T4zD1VgQusgCHCQ3SkOZ6qVNjDLa4RMm3zvwHpcCtBl4eUozL3EnDfpk6V0jLeC3XluV_3WM5-BkQsP4tz5Lifq1Q",
+                resumeName: "Alex_Rivera_Resume.pdf"
+              };
+            } else {
+              appState.user = {
+                name: "Alex Rivera",
+                email: "admin@nexus.edu",
+                branch: "Placement Board Office",
+                batch: "Talent Lead",
+                cgpa: 10.0,
+                skills: ["Corporate Relations", "Recruitment Operations"],
+                avatar: "https://lh3.googleusercontent.com/aida-public/AB6AXuDSS2u8gzCDU7TDzK6_6v8rxR6wz83hICO0jvQN9s3Imnn0H9To9K6tgi9nc-I3FpL9MNFBd3U0wQttYyXQFxxhmavLg9r6zsYWjfazZXSfiwK1NKUdnuzoHPp3Wz7o6YoRoXpjjJlDgNWyx6bwc_J6qO-j8hfyhD8kkvi2I6bRb-Oi9-ZUm6zvAoN7tS_4-h4dHL8WH88mAVcVIG387IXX03hr1PJxSmMbWraimgewmWFB-73HITU_3pUW8p5jMMmhoX-5Ezhagnk",
+                resumeName: ""
+              };
+            }
+
+            localStorage.setItem("smart_placement_state", JSON.stringify(appState));
+            
+            if (activePortal === "student") {
+              window.location.href = "index.html";
+            } else {
+              window.location.href = "admin_dashboard.html";
+            }
+          }, 1000);
+        });
+      }
+    });
+
+    function selectPortal(portal) {
+      activePortal = portal;
+      document.getElementById("gateway-screen").classList.add("hidden");
+      document.getElementById("login-screen").classList.remove("hidden");
+      updateLoginView();
+    }
+
+    function showGateway() {
+      document.getElementById("login-screen").classList.add("hidden");
+      document.getElementById("gateway-screen").classList.remove("hidden");
+    }
+
+    function togglePortalRole() {
+      activePortal = activePortal === "student" ? "recruiter" : "student";
+      updateLoginView();
+    }
+
+    function updateLoginView() {
+      const iconContainer = document.getElementById("login-icon-container");
+      const icon = document.getElementById("login-icon");
+      const title = document.getElementById("login-title");
+      const emailInput = document.getElementById("email");
+      const switchBtn = document.getElementById("switch-portal-btn");
+
+      if (activePortal === "student") {
+        iconContainer.className = "w-10 h-10 bg-primary/20 text-sky-400 rounded-xl flex items-center justify-center";
+        icon.textContent = "person";
+        title.textContent = "Student Login";
+        emailInput.value = "alex@nexus.edu";
+        switchBtn.textContent = "Not a student? Switch to HR Console";
+      } else {
+        iconContainer.className = "w-10 h-10 bg-secondary-container/20 text-secondary-container rounded-xl flex items-center justify-center";
+        icon.textContent = "business_center";
+        title.textContent = "HR Console Login";
+        emailInput.value = "admin@nexus.edu";
+        switchBtn.textContent = "Not an administrator? Switch to Student Hub";
+      }
+    }
+  </script>
+</body>
+</html>

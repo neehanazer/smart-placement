@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>PlacementAdmin | Company Management</title>
+
+  <!-- Auth Guard -->
+  <script>
+    (function() {
+      let state = { authenticated: false };
+      try {
+        const saved = localStorage.getItem("smart_placement_state");
+        if (saved) {
+          state = JSON.parse(saved);
+        }
+      } catch (e) {}
+      if (!state.authenticated || state.userRole !== "recruiter") {
+        window.location.href = "login.html";
+      }
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+
+  <style>
+    body {
+        font-family: 'Inter', sans-serif;
+        -webkit-font-smoothing: antialiased;
+    }
+    .glass-card {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        vertical-align: middle;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #e1e2e4;
+        border-radius: 10px;
+    }
+    .active-nav-item {
+        background-color: #50dcff; /* secondary-container */
+        color: #005f71; /* on-secondary-container */
+        border-radius: 0.5rem;
+        font-weight: 700;
+    }
+  </style>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "inverse-on-surface": "#f0f1f3",
+                  "inverse-surface": "#2e3132",
+                  "on-secondary-container": "#005f71",
+                  "secondary-container": "#50dcff",
+                  "error-container": "#ffdad6",
+                  "on-primary-container": "#c4d2ff",
+                  "inverse-primary": "#b2c5ff",
+                  "primary-fixed-dim": "#b2c5ff",
+                  "surface-variant": "#e1e2e4",
+                  "error": "#ba1a1a",
+                  "surface-bright": "#f8f9fb",
+                  "on-tertiary": "#ffffff",
+                  "on-secondary": "#ffffff",
+                  "on-primary-fixed-variant": "#0040a2",
+                  "on-error-container": "#93000a",
+                  "primary": "#003d9b",
+                  "surface-container-high": "#e7e8ea",
+                  "on-error": "#ffffff",
+                  "primary-fixed": "#dae2ff",
+                  "on-tertiary-fixed": "#380d00",
+                  "on-surface": "#191c1e",
+                  "surface-container-lowest": "#ffffff",
+                  "on-tertiary-fixed-variant": "#812800",
+                  "on-background": "#191c1e",
+                  "background": "#f8f9fb",
+                  "on-secondary-fixed": "#001f27",
+                  "tertiary-container": "#a33500",
+                  "outline-variant": "#c3c6d6",
+                  "outline": "#737685",
+                  "surface-dim": "#d9dadc",
+                  "secondary-fixed-dim": "#48d7f9",
+                  "primary-container": "#0052cc",
+                  "surface-container-highest": "#e1e2e4",
+                  "on-secondary-fixed-variant": "#004e5d",
+                  "surface-tint": "#0c56d0",
+                  "on-tertiary-container": "#ffc6b2",
+                  "tertiary-fixed-dim": "#ffb59b",
+                  "tertiary-fixed": "#ffdbcf",
+                  "secondary-fixed": "#afecff",
+                  "surface-container-low": "#f3f4f6",
+                  "secondary": "#00687b",
+                  "on-primary-fixed": "#001848",
+                  "on-primary": "#ffffff",
+                  "tertiary": "#7b2600",
+                  "on-surface-variant": "#434654",
+                  "surface-container": "#edeef0",
+                  "surface": "#f8f9fb"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "sm": "8px",
+                  "margin-mobile": "16px",
+                  "xl": "32px",
+                  "xs": "4px",
+                  "base": "8px",
+                  "margin-desktop": "40px",
+                  "gutter": "24px",
+                  "md": "16px",
+                  "lg": "24px"
+          },
+          "fontFamily": {
+                  "title-lg": ["Inter"],
+                  "headline-lg": ["Inter"],
+                  "label-md": ["Inter"],
+                  "body-md": ["Inter"],
+                  "body-lg": ["Inter"],
+                  "headline-md": ["Inter"],
+                  "display-lg": ["Inter"]
+          },
+          "fontSize": {
+                  "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                  "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                  "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                  "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                  "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                  "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                  "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+          }
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface custom-scrollbar">
+
+  <!-- TopNavBar -->
+  <header class="fixed top-0 w-full z-50 flex justify-between items-center px-gutter h-16 bg-surface/80 backdrop-blur-md border-b border-outline-variant shadow-sm">
+    <div class="flex items-center gap-md">
+      <span class="font-headline-md text-headline-md font-bold text-primary">PlacementAdmin</span>
+      <div class="hidden md:flex ml-xl items-center bg-surface-container-low rounded-full px-md py-xs border border-outline-variant">
+        <span class="material-symbols-outlined text-on-surface-variant mr-xs">search</span>
+        <input class="bg-transparent border-none focus:ring-0 text-body-md w-64" placeholder="Search companies..." type="text"/>
+      </div>
+    </div>
+    <div class="flex items-center gap-md">
+      <button class="p-xs rounded-full hover:bg-surface-container-low transition-colors relative">
+        <span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+        <span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+      </button>
+      <button class="p-xs rounded-full hover:bg-surface-container-low transition-colors">
+        <span class="material-symbols-outlined text-on-surface-variant">settings</span>
+      </button>
+      <button class="p-xs rounded-full hover:bg-surface-container-low transition-colors">
+        <span class="material-symbols-outlined text-on-surface-variant">help</span>
+      </button>
+      <div class="h-8 w-8 rounded-full bg-primary-container flex items-center justify-center overflow-hidden ml-xs">
+        <img class="w-full h-full object-cover" alt="Admin headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBspNhCMvAyfUNe_2pn7-Ovme_xHyvIFA5nmfi-BrfrpcgiAMFGbvURJXl6K2FNfpTDKcpSqwLlHOWJ6DwEDn2zxyAaicS6LxkkrMGJ33ln3zp7y3uuBMeQdosoENJP1_s3OU5ghxkqtnfj6tThFkdbhLghZ0TJxsPOdc_7gGDkgUr3h9YScY0QOf975lDqyGhQr7somFJH4HfZpx7lZFujGxQbh1EClESF97dybdQ2L-NPuO471N_n27-APEXqEZM7dj5qmLih8kY"/>
+      </div>
+    </div>
+  </header>
+
+  <!-- SideNavBar -->
+  <aside class="fixed left-0 top-16 bottom-0 w-64 flex flex-col py-md bg-surface-container-low border-r border-outline-variant transition-all duration-300">
+    <div class="px-md mb-lg">
+      <div class="flex items-center gap-sm p-sm bg-surface-container-highest rounded-xl">
+        <div class="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-on-primary">
+          <span class="material-symbols-outlined">admin_panel_settings</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-label-md text-label-md font-bold text-primary">Admin Central</span>
+          <span class="text-[10px] text-on-surface-variant leading-tight">Placement Portal v2.0</span>
+        </div>
+      </div>
+    </div>
+    <nav class="flex-1 px-sm space-y-1">
+      <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg group" href="admin_dashboard.html">
+        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">dashboard</span>
+        <span class="font-label-md text-label-md">Dashboard</span>
+      </a>
+      <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg group" href="admin_students.html">
+        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">group</span>
+        <span class="font-label-md text-label-md">Students</span>
+      </a>
+      <a class="flex items-center gap-md px-md py-sm active-nav-item transition-all group" href="admin_companies.html">
+        <span class="material-symbols-outlined translate-x-1">business</span>
+        <span class="font-label-md text-label-md">Companies</span>
+      </a>
+      <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg group" href="admin_drives.html">
+        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">campaign</span>
+        <span class="font-label-md text-label-md">Drives</span>
+      </a>
+      <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg group" href="admin_interviews.html">
+        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">event_available</span>
+        <span class="font-label-md text-label-md">Interviews</span>
+      </a>
+      <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg group" href="admin_analytics.html">
+        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">leaderboard</span>
+        <span class="font-label-md text-label-md">Analytics</span>
+      </a>
+      <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg group" href="admin_reports.html">
+        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">psychology</span>
+        <span class="font-label-md text-label-md">AI Reports</span>
+      </a>
+    </nav>
+    <div class="px-md mt-auto pt-lg space-y-1">
+      <button class="w-full bg-primary text-on-primary py-sm px-md rounded-lg font-bold text-body-md hover:bg-primary-container transition-colors mb-md flex items-center justify-center gap-sm">
+        <span class="material-symbols-outlined text-[18px]">add</span>
+        New Placement Drive
+      </button>
+      <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high transition-all rounded-lg" href="#">
+        <span class="material-symbols-outlined">settings</span>
+        <span class="font-label-md text-label-md">Settings</span>
+      </a>
+      <a class="flex items-center gap-md px-md py-sm text-red-650 hover:bg-red-500/10 rounded-lg transition-all" href="#" id="admin-logout-btn">
+        <span class="material-symbols-outlined">logout</span>
+        <span class="font-label-md text-label-md">Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="ml-64 mt-16 p-lg bg-surface min-h-[calc(100vh-64px)]">
+    <div class="max-w-7xl mx-auto space-y-xl">
+      <!-- Header Section -->
+      <div class="flex justify-between items-end">
+        <div>
+          <h1 class="font-headline-lg text-headline-lg text-primary">Company Management</h1>
+          <p class="text-on-surface-variant font-body-md mt-xs">Review pending registrations and manage existing corporate partners.</p>
+        </div>
+        <div class="flex gap-md">
+          <div class="flex -space-x-2">
+            <div class="w-10 h-10 rounded-full border-2 border-surface bg-secondary-container flex items-center justify-center text-[10px] font-bold">IBM</div>
+            <div class="w-10 h-10 rounded-full border-2 border-surface bg-primary-container flex items-center justify-center text-[10px] font-bold text-white">GGL</div>
+            <div class="w-10 h-10 rounded-full border-2 border-surface bg-surface-container-highest flex items-center justify-center text-[10px] font-bold">+24</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard Stats Summary -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-lg">
+        <div class="glass-card p-lg rounded-2xl border-l-4 border-l-secondary">
+          <span class="text-label-md font-label-md text-on-surface-variant uppercase">Pending Approvals</span>
+          <div class="flex items-center justify-between mt-sm">
+            <span class="text-headline-md font-headline-md text-on-surface">12</span>
+            <span class="material-symbols-outlined text-secondary">pending_actions</span>
+          </div>
+        </div>
+        <div class="glass-card p-lg rounded-2xl border-l-4 border-l-primary">
+          <span class="text-label-md font-label-md text-on-surface-variant uppercase">Partner Companies</span>
+          <div class="flex items-center justify-between mt-sm">
+            <span class="text-headline-md font-headline-md text-on-surface">84</span>
+            <span class="material-symbols-outlined text-primary">verified_user</span>
+          </div>
+        </div>
+        <div class="glass-card p-lg rounded-2xl border-l-4 border-l-tertiary-container">
+          <span class="text-label-md font-label-md text-on-surface-variant uppercase">Active Drives</span>
+          <div class="flex items-center justify-between mt-sm">
+            <span class="text-headline-md font-headline-md text-on-surface">15</span>
+            <span class="material-symbols-outlined text-tertiary-container">rocket_launch</span>
+          </div>
+        </div>
+        <div class="glass-card p-lg rounded-2xl border-l-4 border-l-error">
+          <span class="text-label-md font-label-md text-on-surface-variant uppercase">Rejected Recently</span>
+          <div class="flex items-center justify-between mt-sm">
+            <span class="text-headline-md font-headline-md text-on-surface">5</span>
+            <span class="material-symbols-outlined text-error">cancel</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pending Registrations Section -->
+      <section class="space-y-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title-lg text-title-lg flex items-center gap-sm">
+            <span class="material-symbols-outlined text-secondary">hourglass_top</span>
+            Pending Registrations
+          </h2>
+          <span class="bg-secondary-container text-on-secondary-container px-sm py-xs rounded-full text-label-md font-bold">Needs Action (12)</span>
+        </div>
+        <div class="glass-card rounded-2xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th class="px-lg py-md font-label-md text-label-md text-on-surface-variant">COMPANY NAME</th>
+                  <th class="px-lg py-md font-label-md text-label-md text-on-surface-variant">SECTOR</th>
+                  <th class="px-lg py-md font-label-md text-label-md text-on-surface-variant">POC NAME</th>
+                  <th class="px-lg py-md font-label-md text-label-md text-on-surface-variant">REQ. DATE</th>
+                  <th class="px-lg py-md font-label-md text-label-md text-on-surface-variant text-right">ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant">
+                <tr class="hover:bg-surface-container-lowest transition-colors">
+                  <td class="px-lg py-lg">
+                    <div class="flex items-center gap-md">
+                      <div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center">
+                        <span class="material-symbols-outlined text-primary">cloud_done</span>
+                      </div>
+                      <div>
+                        <div class="font-body-md font-bold">Nebula Systems</div>
+                        <div class="text-[12px] text-on-surface-variant">nebulasystems.io</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-lg py-lg text-body-md">Cloud Architecture</td>
+                  <td class="px-lg py-lg text-body-md">Sarah Jenkins</td>
+                  <td class="px-lg py-lg text-body-md">Oct 24, 2023</td>
+                  <td class="px-lg py-lg text-right">
+                    <div class="flex justify-end gap-sm">
+                      <button class="flex items-center gap-xs px-md py-sm bg-primary text-on-primary rounded-lg font-bold text-label-md hover:bg-primary-container transition-all">
+                        <span class="material-symbols-outlined text-[18px]">check_circle</span> Approve
+                      </button>
+                      <button class="flex items-center gap-xs px-md py-sm border border-error text-error rounded-lg font-bold text-label-md hover:bg-error-container transition-all">
+                        <span class="material-symbols-outlined text-[18px]">block</span> Reject
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-container-lowest transition-colors">
+                  <td class="px-lg py-lg">
+                    <div class="flex items-center gap-md">
+                      <div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary font-bold">
+                        <span class="material-symbols-outlined">health_metrics</span>
+                      </div>
+                      <div>
+                        <div class="font-body-md font-bold">VitalPath Health</div>
+                        <div class="text-[12px] text-on-surface-variant">vitalpath.com</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-lg py-lg text-body-md">Bio-Tech</td>
+                  <td class="px-lg py-lg text-body-md">Marcus Thorne</td>
+                  <td class="px-lg py-lg text-body-md">Oct 25, 2023</td>
+                  <td class="px-lg py-lg text-right">
+                    <div class="flex justify-end gap-sm">
+                      <button class="flex items-center gap-xs px-md py-sm bg-primary text-on-primary rounded-lg font-bold text-label-md hover:bg-primary-container transition-all">
+                        <span class="material-symbols-outlined text-[18px]">check_circle</span> Approve
+                      </button>
+                      <button class="flex items-center gap-xs px-md py-sm border border-error text-error rounded-lg font-bold text-label-md hover:bg-error-container transition-all">
+                        <span class="material-symbols-outlined text-[18px]">block</span> Reject
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-container-lowest transition-colors">
+                  <td class="px-lg py-lg">
+                    <div class="flex items-center gap-md">
+                      <div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary font-bold">
+                        <span class="material-symbols-outlined">shield_person</span>
+                      </div>
+                      <div>
+                        <div class="font-body-md font-bold">Sentinel Security</div>
+                        <div class="text-[12px] text-on-surface-variant">sentinel.sec</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-lg py-lg text-body-md">Cybersecurity</td>
+                  <td class="px-lg py-lg text-body-md">Elena Rodriguez</td>
+                  <td class="px-lg py-lg text-body-md">Oct 26, 2023</td>
+                  <td class="px-lg py-lg text-right">
+                    <div class="flex justify-end gap-sm">
+                      <button class="flex items-center gap-xs px-md py-sm bg-primary text-on-primary rounded-lg font-bold text-label-md hover:bg-primary-container transition-all">
+                        <span class="material-symbols-outlined text-[18px]">check_circle</span> Approve
+                      </button>
+                      <button class="flex items-center gap-xs px-md py-sm border border-error text-error rounded-lg font-bold text-label-md hover:bg-error-container transition-all">
+                        <span class="material-symbols-outlined text-[18px]">block</span> Reject
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Approved Partners Bento Grid -->
+      <section class="space-y-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title-lg text-title-lg flex items-center gap-sm">
+            <span class="material-symbols-outlined text-primary">handshake</span>
+            Partner Companies
+          </h2>
+          <div class="flex gap-sm">
+            <button class="p-xs bg-surface-container rounded-lg hover:bg-surface-container-high transition-colors">
+              <span class="material-symbols-outlined">grid_view</span>
+            </button>
+            <button class="p-xs bg-surface-container rounded-lg hover:bg-surface-container-high transition-colors">
+              <span class="material-symbols-outlined">view_list</span>
+            </button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+          <!-- Partner Card 1 -->
+          <div class="glass-card rounded-2xl overflow-hidden flex flex-col group hover:shadow-lg transition-all duration-300">
+            <div class="h-24 bg-gradient-to-r from-primary to-secondary opacity-80 group-hover:opacity-100 transition-opacity"></div>
+            <div class="px-lg pb-lg -mt-8 flex-1">
+              <div class="bg-surface w-16 h-16 rounded-xl border-4 border-surface shadow-md flex items-center justify-center mb-md">
+                <span class="material-symbols-outlined text-headline-md text-primary" style="font-variation-settings: 'FILL' 1;">dataset</span>
+              </div>
+              <div class="flex justify-between items-start">
+                <div>
+                  <h3 class="font-title-lg text-title-lg text-on-surface">DataNexus Corp</h3>
+                  <p class="text-on-surface-variant text-body-md">Financial Technology</p>
+                </div>
+                <span class="bg-secondary-container/30 text-on-secondary-container px-xs py-1 rounded text-[10px] font-bold uppercase tracking-wider">Tier 1 Partner</span>
+              </div>
+              <div class="mt-lg flex items-center gap-md">
+                <div class="text-center flex-1 py-xs rounded-lg bg-surface-container-low border border-outline-variant">
+                  <div class="font-bold text-primary">12</div>
+                  <div class="text-[10px] text-on-surface-variant">PLACED</div>
+                </div>
+                <div class="text-center flex-1 py-xs rounded-lg bg-surface-container-low border border-outline-variant">
+                  <div class="font-bold text-primary">4.8</div>
+                  <div class="text-[10px] text-on-surface-variant">RATING</div>
+                </div>
+                <div class="text-center flex-1 py-xs rounded-lg bg-surface-container-low border border-outline-variant">
+                  <div class="font-bold text-primary">Active</div>
+                  <div class="text-[10px] text-on-surface-variant">STATUS</div>
+                </div>
+              </div>
+            </div>
+            <div class="px-lg py-md border-t border-outline-variant flex justify-end gap-md bg-surface-container-lowest">
+              <button class="flex items-center gap-xs text-primary font-bold text-label-md hover:translate-y-[-2px] transition-transform">
+                <span class="material-symbols-outlined text-[18px]">edit</span> Edit
+              </button>
+              <button class="flex items-center gap-xs text-error font-bold text-label-md hover:translate-y-[-2px] transition-transform">
+                <span class="material-symbols-outlined text-[18px]">delete</span> Delete
+              </button>
+            </div>
+          </div>
+
+          <!-- Partner Card 2 -->
+          <div class="glass-card rounded-2xl overflow-hidden flex flex-col group hover:shadow-lg transition-all duration-300">
+            <div class="h-24 bg-gradient-to-r from-tertiary-container to-primary-container opacity-80 group-hover:opacity-100 transition-opacity"></div>
+            <div class="px-lg pb-lg -mt-8 flex-1">
+              <div class="bg-surface w-16 h-16 rounded-xl border-4 border-surface shadow-md flex items-center justify-center mb-md">
+                <span class="material-symbols-outlined text-headline-md text-primary" style="font-variation-settings: 'FILL' 1;">architecture</span>
+              </div>
+              <div class="flex justify-between items-start">
+                <div>
+                  <h3 class="font-title-lg text-title-lg text-on-surface">Constructo AI</h3>
+                  <p class="text-on-surface-variant text-body-md">Infrastructure &amp; AI</p>
+                </div>
+                <span class="bg-surface-container-highest text-on-surface-variant px-xs py-1 rounded text-[10px] font-bold uppercase tracking-wider">Premium Member</span>
+              </div>
+              <div class="mt-lg flex items-center gap-md">
+                <div class="text-center flex-1 py-xs rounded-lg bg-surface-container-low border border-outline-variant">
+                  <div class="font-bold text-primary">08</div>
+                  <div class="text-[10px] text-on-surface-variant">PLACED</div>
+                </div>
+                <div class="text-center flex-1 py-xs rounded-lg bg-surface-container-low border border-outline-variant">
+                  <div class="font-bold text-primary">4.5</div>
+                  <div class="text-[10px] text-on-surface-variant">RATING</div>
+                </div>
+                <div class="text-center flex-1 py-xs rounded-lg bg-surface-container-low border border-outline-variant">
+                  <div class="font-bold text-primary">Idle</div>
+                  <div class="text-[10px] text-on-surface-variant">STATUS</div>
+                </div>
+              </div>
+            </div>
+            <div class="px-lg py-md border-t border-outline-variant flex justify-end gap-md bg-surface-container-lowest">
+              <button class="flex items-center gap-xs text-primary font-bold text-label-md hover:translate-y-[-2px] transition-transform">
+                <span class="material-symbols-outlined text-[18px]">edit</span> Edit
+              </button>
+              <button class="flex items-center gap-xs text-error font-bold text-label-md hover:translate-y-[-2px] transition-transform">
+                <span class="material-symbols-outlined text-[18px]">delete</span> Delete
+              </button>
+            </div>
+          </div>
+
+          <!-- Partner Card 3 -->
+          <div class="glass-card rounded-2xl overflow-hidden flex flex-col group hover:shadow-lg transition-all duration-300">
+            <div class="h-24 bg-gradient-to-r from-secondary to-tertiary opacity-80 group-hover:opacity-100 transition-opacity"></div>
+            <div class="px-lg pb-lg -mt-8 flex-1">
+              <div class="bg-surface w-16 h-16 rounded-xl border-4 border-surface shadow-md flex items-center justify-center mb-md">
+                <span class="material-symbols-outlined text-headline-md text-primary" style="font-variation-settings: 'FILL' 1;">rocket</span>
+              </div>
+              <div class="flex justify-between items-start">
+                <div>
+                  <h3 class="font-title-lg text-title-lg text-on-surface">Orbit Dynamics</h3>
+                  <p class="text-on-surface-variant text-body-md">Aerospace Solutions</p>
+                </div>
+                <span class="bg-secondary-container/30 text-on-secondary-container px-xs py-1 rounded text-[10px] font-bold uppercase tracking-wider">New Partner</span>
+              </div>
+              <div class="mt-lg flex items-center gap-md">
+                <div class="text-center flex-1 py-xs rounded-lg bg-surface-container-low border border-outline-variant">
+                  <div class="font-bold text-primary">02</div>
+                  <div class="text-[10px] text-on-surface-variant">PLACED</div>
+                </div>
+                <div class="text-center flex-1 py-xs rounded-lg bg-surface-container-low border border-outline-variant">
+                  <div class="font-bold text-primary">5.0</div>
+                  <div class="text-[10px] text-on-surface-variant">RATING</div>
+                </div>
+                <div class="text-center flex-1 py-xs rounded-lg bg-surface-container-low border border-outline-variant">
+                  <div class="font-bold text-primary">Onboard</div>
+                  <div class="text-[10px] text-on-surface-variant">STATUS</div>
+                </div>
+              </div>
+            </div>
+            <div class="px-lg py-md border-t border-outline-variant flex justify-end gap-md bg-surface-container-lowest">
+              <button class="flex items-center gap-xs text-primary font-bold text-label-md hover:translate-y-[-2px] transition-transform">
+                <span class="material-symbols-outlined text-[18px]">edit</span> Edit
+              </button>
+              <button class="flex items-center gap-xs text-error font-bold text-label-md hover:translate-y-[-2px] transition-transform">
+                <span class="material-symbols-outlined text-[18px]">delete</span> Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Micro-interaction Scripts -->
+  <script>
+    // Simple scale effect for interactive elements
+    const buttons = document.querySelectorAll('button');
+    buttons.forEach(btn => {
+        btn.addEventListener('mousedown', () => btn.classList.add('scale-95'));
+        btn.addEventListener('mouseup', () => btn.classList.remove('scale-95'));
+        btn.addEventListener('mouseleave', () => btn.classList.remove('scale-95'));
+    });
+
+    // Search bar focus effect
+    const searchInput = document.querySelector('input[type="text"]');
+    const searchContainer = searchInput?.parentElement;
+    searchInput?.addEventListener('focus', () => {
+        searchContainer?.classList.add('border-primary', 'bg-white', 'shadow-sm');
+    });
+    searchInput?.addEventListener('blur', () => {
+        searchContainer?.classList.remove('border-primary', 'bg-white', 'shadow-sm');
+    });
+
+    // Logout
+    document.getElementById("admin-logout-btn")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (confirm("Logout from admin portal?")) {
+        let state = { authenticated: false };
+        localStorage.setItem("smart_placement_state", JSON.stringify(state));
+        window.location.href = "login.html";
+      }
+    });
+  </script>
+</body>
+</html>

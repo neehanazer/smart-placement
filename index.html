@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>SmartPlacement | Portal</title>
+  <!-- Dynamic routing handled by app.js -->
+  
+  <!-- Tailwind CSS & Google Fonts -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  
+  <!-- Tailwind Config -->
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "secondary-fixed-dim": "#48d7f9",
+            "surface-container-highest": "#e1e2e4",
+            "on-tertiary": "#ffffff",
+            "on-secondary-fixed-variant": "#004e5d",
+            "outline-variant": "#c3c6d6",
+            "surface-bright": "#f8f9fb",
+            "inverse-primary": "#b2c5ff",
+            "secondary": "#00687b",
+            "primary-container": "#0052cc",
+            "primary-fixed-dim": "#b2c5ff",
+            "on-surface": "#191c1e",
+            "on-tertiary-fixed-variant": "#812800",
+            "on-error": "#ffffff",
+            "tertiary-fixed-dim": "#ffb59b",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-fixed": "#001848",
+            "surface": "#f8f9fb",
+            "tertiary-fixed": "#ffdbcf",
+            "tertiary-container": "#a33500",
+            "on-error-container": "#93000a",
+            "on-secondary": "#ffffff",
+            "secondary-fixed": "#afecff",
+            "on-primary-container": "#c4d2ff",
+            "surface-container-high": "#e7e8ea",
+            "surface-dim": "#d9dadc",
+            "surface-container": "#edeef0",
+            "on-tertiary-container": "#ffc6b2",
+            "primary": "#003d9b",
+            "on-background": "#191c1e",
+            "inverse-on-surface": "#f0f1f3",
+            "on-primary": "#ffffff",
+            "error": "#ba1a1a",
+            "surface-container-low": "#f3f4f6",
+            "outline": "#737685",
+            "on-secondary-fixed": "#001f27",
+            "error-container": "#ffdad6",
+            "on-tertiary-fixed": "#380d00",
+            "background": "#f8f9fb",
+            "tertiary": "#7b2600",
+            "primary-fixed": "#dae2ff",
+            "surface-variant": "#e1e2e4",
+            "surface-tint": "#0c56d0",
+            "on-surface-variant": "#434654",
+            "on-secondary-container": "#005f71",
+            "on-primary-fixed-variant": "#0040a2",
+            "inverse-surface": "#2e3132",
+            "secondary-container": "#50dcff",
+            // Custom dark mode extensions
+            "dark-surface": "#0f172a",
+            "dark-surface-low": "#1e293b",
+            "dark-surface-lowest": "#0b0f19",
+            "dark-surface-high": "#334155"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "xl": "32px",
+            "sm": "8px",
+            "margin-desktop": "40px",
+            "lg": "24px",
+            "md": "16px",
+            "gutter": "24px",
+            "xs": "4px",
+            "base": "8px",
+            "margin-mobile": "16px"
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Custom Styles -->
+  <link href="styles.css" rel="stylesheet"/>
+</head>
+<body class="bg-surface text-on-surface dark:bg-slate-900 dark:text-slate-100 overflow-hidden min-h-screen">
+
+  <!-- Mobile Sidebar Backdrop Overlay -->
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden backdrop-blur-sm transition-opacity duration-300 opacity-0"></div>
+
+  <!-- SideNavBar -->
+  <aside id="sidebar" class="h-screen w-64 fixed left-0 top-0 flex flex-col border-r border-outline-variant/30 dark:border-slate-800 bg-surface dark:bg-slate-900 shadow-sm z-50 transition-transform duration-300 -translate-x-full lg:translate-x-0">
+    <div class="p-lg flex items-center justify-between border-b border-outline-variant/10">
+      <div class="flex items-center gap-sm">
+        <div class="w-10 h-10 rounded-xl bg-primary-container dark:bg-primary flex items-center justify-center text-on-primary-container dark:text-white">
+          <span class="material-symbols-outlined icon-filled">school</span>
+        </div>
+        <div>
+          <h1 class="font-bold text-lg text-primary dark:text-sky-400 leading-tight">SmartPlacement</h1>
+          <p class="text-[11px] text-on-surface-variant dark:text-slate-400 opacity-70">Placement Management</p>
+        </div>
+      </div>
+      <!-- Mobile Close Button -->
+      <button id="close-sidebar-btn" class="lg:hidden p-1 rounded-full hover:bg-surface-container-high dark:hover:bg-slate-800 transition-colors">
+        <span class="material-symbols-outlined text-on-surface-variant dark:text-slate-400">close</span>
+      </button>
+    </div>
+    
+    <nav class="flex-1 px-md space-y-xs mt-md">
+      <!-- Sidebar items with unique IDs for routing -->
+      <button id="nav-dashboard" class="w-full flex items-center gap-md px-md py-sm rounded-lg transition-colors text-on-surface-variant dark:text-slate-400 hover:bg-surface-container-high dark:hover:bg-slate-800 text-left">
+        <span class="material-symbols-outlined">dashboard</span>
+        <span class="font-medium text-sm">Dashboard</span>
+      </button>
+      
+      <button id="nav-jobs" class="w-full flex items-center gap-md px-md py-sm rounded-lg transition-colors text-on-surface-variant dark:text-slate-400 hover:bg-surface-container-high dark:hover:bg-slate-800 text-left">
+        <span class="material-symbols-outlined">work</span>
+        <span class="font-medium text-sm">Jobs & Openings</span>
+      </button>
+
+      <button id="nav-company-profiles" class="w-full hidden flex items-center gap-md px-md py-sm rounded-lg transition-colors text-on-surface-variant dark:text-slate-400 hover:bg-surface-container-high dark:hover:bg-slate-800 text-left">
+        <span class="material-symbols-outlined">apartment</span>
+        <span class="font-medium text-sm">Company Profiles</span>
+      </button>
+
+      <button id="nav-resume" class="w-full flex items-center gap-md px-md py-sm rounded-lg transition-colors text-on-surface-variant dark:text-slate-400 hover:bg-surface-container-high dark:hover:bg-slate-800 text-left">
+        <span class="material-symbols-outlined">upload_file</span>
+        <span class="font-medium text-sm">Resume Manager</span>
+      </button>
+      
+      <button id="nav-applications" class="w-full flex items-center gap-md px-md py-sm rounded-lg transition-colors text-on-surface-variant dark:text-slate-400 hover:bg-surface-container-high dark:hover:bg-slate-800 text-left">
+        <span class="material-symbols-outlined">description</span>
+        <span class="font-medium text-sm">Applications Tracker</span>
+      </button>
+      
+       <button id="nav-mock-interview" class="w-full flex items-center gap-md px-md py-sm rounded-lg transition-colors text-on-surface-variant dark:text-slate-400 hover:bg-surface-container-high dark:hover:bg-slate-800 text-left">
+        <span class="material-symbols-outlined">psychology</span>
+        <span class="font-medium text-sm">Mock Interview / DSA</span>
+      </button>
+
+      <button id="nav-analytics" class="w-full flex items-center gap-md px-md py-sm rounded-lg transition-colors text-on-surface-variant dark:text-slate-400 hover:bg-surface-container-high dark:hover:bg-slate-800 text-left">
+        <span class="material-symbols-outlined">analytics</span>
+        <span class="font-medium text-sm">Analytics</span>
+      </button>
+
+      <button id="nav-admin-analytics" class="w-full hidden flex items-center gap-md px-md py-sm rounded-lg transition-colors text-on-surface-variant dark:text-slate-400 hover:bg-surface-container-high dark:hover:bg-slate-800 text-left">
+        <span class="material-symbols-outlined">query_stats</span>
+        <span class="font-medium text-sm">Admin Analytics</span>
+      </button>
+
+      <button id="nav-profile" class="w-full flex items-center gap-md px-md py-sm rounded-lg transition-colors text-on-surface-variant dark:text-slate-400 hover:bg-surface-container-high dark:hover:bg-slate-800 text-left">
+        <span class="material-symbols-outlined">account_circle</span>
+        <span class="font-medium text-sm">Student Profile</span>
+      </button>
+      
+      <button id="nav-settings" class="w-full flex items-center gap-md px-md py-sm rounded-lg transition-colors text-on-surface-variant dark:text-slate-400 hover:bg-surface-container-high dark:hover:bg-slate-800 text-left">
+        <span class="material-symbols-outlined">settings</span>
+        <span class="font-medium text-sm">Settings</span>
+      </button>
+    </nav>
+    
+    <div class="mt-auto p-md space-y-xs border-t border-outline-variant/20 dark:border-slate-800">
+      <a class="flex items-center gap-md px-md py-sm rounded-lg transition-colors hover:bg-surface-container-high dark:hover:bg-slate-800 text-on-surface-variant dark:text-slate-400" href="#" id="help-btn">
+        <span class="material-symbols-outlined">help</span>
+        <span class="font-medium text-sm">Help Center</span>
+      </a>
+      <button class="w-full flex items-center gap-md px-md py-sm rounded-lg transition-colors hover:bg-red-500/10 text-red-650 dark:text-red-400 text-left" id="logout-btn">
+        <span class="material-symbols-outlined">logout</span>
+        <span class="font-medium text-sm">Reset & Logout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- TopNavBar -->
+  <header class="fixed top-0 right-0 w-full lg:w-[calc(100%-256px)] z-40 bg-surface/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-outline-variant/30 dark:border-slate-800 flex justify-between items-center px-lg py-sm">
+    <div class="flex items-center gap-md">
+      <!-- Hamburger Menu for mobile -->
+      <button id="mobile-menu-btn" class="lg:hidden p-base rounded-full hover:bg-surface-container-high dark:hover:bg-slate-800 transition-colors">
+        <span class="material-symbols-outlined text-on-surface-variant dark:text-slate-400">menu</span>
+      </button>
+      <h2 id="current-section-title" class="font-headline-md text-headline-md font-extrabold text-primary dark:text-sky-400">SmartPlacement</h2>
+    </div>
+    
+    <div class="flex items-center gap-md">
+      <!-- Notification Center -->
+      <div class="relative">
+        <button id="notification-btn" class="p-base rounded-full hover:bg-surface-container-high dark:hover:bg-slate-800 transition-colors relative">
+          <span class="material-symbols-outlined text-on-surface-variant dark:text-slate-400">notifications</span>
+          <span id="notification-badge" class="absolute top-2 right-2 w-2.5 h-2.5 bg-error rounded-full pulse-badge"></span>
+        </button>
+        <!-- Dropdown Notifications Menu (Hidden by default) -->
+        <div id="notification-dropdown" class="absolute right-0 mt-2 w-80 bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-outline-variant/30 dark:border-slate-700 hidden py-sm z-50">
+          <div class="px-md py-xs border-b border-outline-variant/20 dark:border-slate-700 flex justify-between items-center">
+            <span class="font-bold text-sm text-on-surface dark:text-slate-200">Notifications</span>
+            <button id="clear-notifications" class="text-xs text-primary dark:text-sky-400 hover:underline">Clear all</button>
+          </div>
+          <div id="notifications-list" class="max-h-60 overflow-y-auto">
+            <!-- Dynamic Notification Items -->
+          </div>
+        </div>
+      </div>
+      
+      <!-- Theme Switcher -->
+      <button id="theme-toggle-btn" class="p-base rounded-full hover:bg-surface-container-high dark:hover:bg-slate-800 transition-colors" title="Toggle Light/Dark Mode">
+        <span id="theme-icon" class="material-symbols-outlined text-on-surface-variant dark:text-slate-400">dark_mode</span>
+      </button>
+      
+      <div class="h-8 w-px bg-outline-variant dark:bg-slate-800 mx-xs"></div>
+      
+      <!-- Profile Header Area -->
+      <div id="header-profile" class="flex items-center gap-sm cursor-pointer hover:opacity-95 transition-opacity">
+        <img id="header-avatar" class="w-9 h-9 rounded-full object-cover border-2 border-primary-container dark:border-sky-500/50" src="" alt="Alex Rivera"/>
+        <div class="hidden md:block text-left leading-tight">
+          <p id="header-username" class="font-bold text-sm text-on-surface dark:text-slate-100">Alex Rivera</p>
+          <p id="header-subtitle" class="text-[10px] text-on-surface-variant dark:text-slate-400 font-medium">B.Tech CS 2024</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Canvas -->
+  <main class="w-full lg:pl-64 pt-[72px] h-screen overflow-y-auto bg-surface dark:bg-slate-900 flex flex-col">
+    <!-- Dynamic Component Mount Target -->
+    <div id="app-content" class="flex-1 flex flex-col tab-content">
+      <!-- SPA will load views dynamically in this container -->
+    </div>
+  </main>
+
+  <!-- Modals Layer -->
+  
+  <!-- 1. Apply Modal -->
+  <div id="apply-modal" class="fixed inset-0 bg-black/60 z-[100] hidden items-center justify-center p-md backdrop-blur-sm transition-opacity duration-300">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto shadow-2xl border border-outline-variant/30 dark:border-slate-700 animate-[fadeInSlideUp_0.3s_ease_out]">
+      <div class="p-lg border-b border-outline-variant/20 dark:border-slate-700 flex justify-between items-start sticky top-0 bg-white dark:bg-slate-800 z-10">
+        <div>
+          <h3 id="modal-company" class="text-xs font-bold tracking-widest text-primary dark:text-sky-400 uppercase">COMPANY</h3>
+          <h2 id="modal-title" class="text-headline-md font-extrabold text-on-surface dark:text-slate-100 leading-tight">Software Engineer Position</h2>
+        </div>
+        <button id="close-apply-modal" class="p-base rounded-full hover:bg-surface-container-high dark:hover:bg-slate-700 transition-colors">
+          <span class="material-symbols-outlined text-on-surface-variant dark:text-slate-400">close</span>
+        </button>
+      </div>
+      <div class="p-lg space-y-lg">
+        <!-- Job Details Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-md bg-surface-container-low dark:bg-slate-750 p-md rounded-xl">
+          <div>
+            <p class="text-[11px] text-on-surface-variant dark:text-slate-400 uppercase font-bold tracking-wider">Salary Package</p>
+            <p id="modal-salary" class="font-extrabold text-primary dark:text-sky-400 text-lg">45.0 LPA</p>
+          </div>
+          <div>
+            <p class="text-[11px] text-on-surface-variant dark:text-slate-400 uppercase font-bold tracking-wider">Location</p>
+            <p id="modal-location" class="font-semibold text-on-surface dark:text-slate-200">Bangalore</p>
+          </div>
+          <div>
+            <p class="text-[11px] text-on-surface-variant dark:text-slate-400 uppercase font-bold tracking-wider">Eligibility</p>
+            <p id="modal-eligibility" class="font-semibold text-on-surface dark:text-slate-200">CGPA > 8.5</p>
+          </div>
+        </div>
+        <!-- Description -->
+        <div>
+          <h4 class="font-bold text-sm text-on-surface dark:text-slate-200 mb-xs">Job Description</h4>
+          <p id="modal-description" class="text-body-md text-on-surface-variant dark:text-slate-400 leading-relaxed">
+            Full job description details...
+          </p>
+        </div>
+        <!-- Responsibilities -->
+        <div>
+          <h4 class="font-bold text-sm text-on-surface dark:text-slate-200 mb-xs">Key Responsibilities</h4>
+          <ul id="modal-responsibilities" class="list-disc pl-5 text-body-md text-on-surface-variant dark:text-slate-400 space-y-1">
+            <!-- Loaded dynamically -->
+          </ul>
+        </div>
+        
+        <!-- Application Form -->
+        <form id="apply-form" class="pt-lg border-t border-outline-variant/20 dark:border-slate-700 space-y-md">
+          <input type="hidden" id="apply-job-id"/>
+          
+          <div>
+            <label class="block text-sm font-semibold text-on-surface dark:text-slate-350 mb-xs" for="apply-name">Full Name</label>
+            <input type="text" id="apply-name" required readonly class="w-full rounded-xl border border-outline-variant/50 dark:border-slate-650 bg-surface-container-low dark:bg-slate-750 px-md py-sm font-body-md text-on-surface-variant dark:text-slate-400 focus:outline-none"/>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+            <div>
+              <label class="block text-sm font-semibold text-on-surface dark:text-slate-350 mb-xs" for="apply-branch">Branch</label>
+              <input type="text" id="apply-branch" required readonly class="w-full rounded-xl border border-outline-variant/50 dark:border-slate-650 bg-surface-container-low dark:bg-slate-750 px-md py-sm font-body-md text-on-surface-variant dark:text-slate-400 focus:outline-none"/>
+            </div>
+            <div>
+              <label class="block text-sm font-semibold text-on-surface dark:text-slate-350 mb-xs" for="apply-cgpa">Current CGPA</label>
+              <input type="text" id="apply-cgpa" required readonly class="w-full rounded-xl border border-outline-variant/50 dark:border-slate-650 bg-surface-container-low dark:bg-slate-750 px-md py-sm font-body-md text-on-surface-variant dark:text-slate-400 focus:outline-none"/>
+            </div>
+          </div>
+          
+          <div>
+            <label class="block text-sm font-semibold text-on-surface dark:text-slate-350 mb-xs">Attached Resume</label>
+            <div class="flex items-center gap-sm border border-dashed border-outline-variant dark:border-slate-600 rounded-xl p-md bg-surface-container-lowest/50 dark:bg-slate-800">
+              <span class="material-symbols-outlined text-primary dark:text-sky-400 text-3xl">description</span>
+              <div class="flex-1">
+                <p id="apply-resume-name" class="font-bold text-sm text-on-surface dark:text-slate-200">Alex_Rivera_Resume.pdf</p>
+                <p class="text-xs text-on-surface-variant dark:text-slate-400">Linked from Profile Settings</p>
+              </div>
+              <span class="px-sm py-xs bg-green-500/10 text-green-600 dark:text-green-400 rounded-lg text-xs font-bold">READY</span>
+            </div>
+          </div>
+          
+          <div>
+            <label class="block text-sm font-semibold text-on-surface dark:text-slate-350 mb-xs" for="apply-cover-letter">Cover Note / Why join us? (Optional)</label>
+            <textarea id="apply-cover-letter" rows="3" placeholder="Explain your fit, projects, and interest in this role..." class="w-full rounded-xl border border-outline-variant/50 dark:border-slate-650 bg-surface-container-low dark:bg-slate-800 px-md py-sm font-body-md text-on-surface dark:text-slate-200 focus:ring-2 focus:ring-primary dark:focus:ring-sky-500 focus:outline-none"></textarea>
+          </div>
+          
+          <div class="pt-md flex justify-end gap-sm">
+            <button type="button" id="cancel-apply" class="px-lg py-sm border border-outline-variant dark:border-slate-600 rounded-xl text-on-surface dark:text-slate-300 font-semibold hover:bg-surface-container-high dark:hover:bg-slate-700 transition-colors">Cancel</button>
+            <button type="submit" class="px-xl py-sm bg-primary dark:bg-sky-500 text-on-primary dark:text-slate-900 rounded-xl font-bold hover:opacity-90 transition-all shadow-md shadow-primary/10">Submit Application</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Advanced Filters Modal -->
+  <div id="filter-modal" class="fixed inset-0 bg-black/60 z-[100] hidden items-center justify-center p-md backdrop-blur-sm transition-opacity duration-300">
+    <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full shadow-2xl border border-outline-variant/30 dark:border-slate-700 animate-[fadeInSlideUp_0.3s_ease_out]">
+      <div class="p-lg border-b border-outline-variant/20 dark:border-slate-700 flex justify-between items-center bg-white dark:bg-slate-800 z-10 rounded-t-2xl">
+        <h2 class="text-title-lg font-bold text-on-surface dark:text-slate-100 flex items-center gap-sm">
+          <span class="material-symbols-outlined">filter_list</span> Advanced Filters
+        </h2>
+        <button id="close-filter-modal" class="p-base rounded-full hover:bg-surface-container-high dark:hover:bg-slate-700 transition-colors">
+          <span class="material-symbols-outlined text-on-surface-variant dark:text-slate-400">close</span>
+        </button>
+      </div>
+      <form id="filter-form" class="p-lg space-y-md">
+        <!-- Salary Range -->
+        <div>
+          <label class="block text-sm font-semibold text-on-surface dark:text-slate-200 mb-xs" for="filter-salary">Minimum Package: <span id="salary-val" class="text-primary dark:text-sky-400 font-bold">10</span> LPA</label>
+          <input type="range" id="filter-salary" min="10" max="60" value="10" step="5" class="w-full h-2 bg-surface-container-high dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-primary dark:accent-sky-400"/>
+        </div>
+        
+        <!-- Job Type -->
+        <div>
+          <label class="block text-sm font-semibold text-on-surface dark:text-slate-200 mb-xs">Job Type</label>
+          <div class="flex gap-sm">
+            <label class="flex-1 flex items-center justify-center gap-xs border border-outline-variant/50 dark:border-slate-700 rounded-xl p-md cursor-pointer hover:bg-surface-container-high dark:hover:bg-slate-700 text-sm">
+              <input type="checkbox" id="filter-type-ft" class="rounded text-primary focus:ring-primary border-slate-350 mr-xs" checked/> Full-Time
+            </label>
+            <label class="flex-1 flex items-center justify-center gap-xs border border-outline-variant/50 dark:border-slate-700 rounded-xl p-md cursor-pointer hover:bg-surface-container-high dark:hover:bg-slate-700 text-sm">
+              <input type="checkbox" id="filter-type-intern" class="rounded text-primary focus:ring-primary border-slate-350 mr-xs" checked/> Internship
+            </label>
+          </div>
+        </div>
+        
+        <!-- Location Selection -->
+        <div>
+          <label class="block text-sm font-semibold text-on-surface dark:text-slate-200 mb-xs" for="filter-location">Location</label>
+          <select id="filter-location" class="w-full rounded-xl border border-outline-variant/50 dark:border-slate-700 bg-white dark:bg-slate-800 px-md py-sm font-body-md text-on-surface dark:text-slate-100 focus:ring-2 focus:ring-primary focus:outline-none">
+            <option value="All">All Locations</option>
+            <option value="Bangalore">Bangalore</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Remote">Remote</option>
+            <option value="Pune">Pune</option>
+            <option value="Noida">Noida</option>
+          </select>
+        </div>
+
+        <!-- Branch Cutoff eligibility check -->
+        <div>
+          <label class="block text-sm font-semibold text-on-surface dark:text-slate-200 mb-xs">Eligibility Match</label>
+          <label class="flex items-center gap-sm border border-outline-variant/50 dark:border-slate-700 rounded-xl p-md cursor-pointer hover:bg-surface-container-high dark:hover:bg-slate-700 text-sm">
+            <input type="checkbox" id="filter-eligibility" class="rounded text-primary focus:ring-primary border-slate-350 mr-xs"/> Show only matching my CGPA/Branch
+          </label>
+        </div>
+        
+        <div class="pt-md border-t border-outline-variant/20 dark:border-slate-700 flex gap-sm">
+          <button type="button" id="reset-filters" class="flex-1 px-md py-sm border border-outline-variant dark:border-slate-650 rounded-xl text-on-surface dark:text-slate-350 font-semibold hover:bg-surface-container-high dark:hover:bg-slate-700 transition-colors">Reset</button>
+          <button type="submit" class="flex-1 px-md py-sm bg-primary dark:bg-sky-500 text-on-primary dark:text-slate-900 rounded-xl font-bold hover:opacity-90 transition-all">Apply Filters</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
